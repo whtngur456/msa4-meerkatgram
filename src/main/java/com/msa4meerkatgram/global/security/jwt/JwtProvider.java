@@ -38,25 +38,40 @@ public class JwtProvider {
         Date now = new Date();
 
         return Jwts.builder()
-                .header() // 헤더 설정하겠다.
-                .type(jwtConfig.type()) //토큰 유형 설정
+                .header() // 헤더 셋팅하겠다.
+                .type(jwtConfig.type()) // 토큰 유형 설정
                 .and() // 추가 연결
-                .subject(String.valueOf(user.getId())) // subject: 유저를 특정하는 id 셋팅에 주로 사용
+                .subject(String.valueOf(user.getId())) // subject: 유저를 특정하는 id셋팅에 주로 사용
                 .issuer(jwtConfig.issuer()) // 토큰 발급자
                 .issuedAt(now) // 토큰 발급 시간
-                .expiration(new Date(now.getTime() + ttl)) // 만료 시간
+                .expiration(new Date(now.getTime() + ttl)) // 토큰 만료 시간
                 .claim("role", user.getRole()) // private claim 설정
                 .signWith(secretKey) // 시그니처 작성
                 .compact();
     }
 
-    //쿠키에서 리프레시 토큰 추출
+    // 쿠키에서 리프레시 토큰 추출
     public Optional<String> extractRefreshToken(HttpServletRequest request) {
         return cookieManager.getCookie(request, jwtConfig.refreshTokenCookieName())
                 .map(Cookie::getValue);
     }
 
-    // 토큰 검증및 클레임 추출
+    /**
+     * 헤더에서 베어러토큰(엑세스토큰) 추출
+     * @param request 리퀘스트
+     * @return Optional 엑세스 토큰
+     */
+    public Optional<String> extractAccessToken(HttpServletRequest request) {
+        String bearerToken = request.getHeader(jwtConfig.headerKey());
+
+        if(bearerToken == null || !bearerToken.startsWith(jwtConfig.scheme())) {
+            return Optional.empty();
+        }
+
+        return Optional.of(bearerToken.substring(jwtConfig.scheme().length()).trim());
+    }
+
+    // 토큰 검증 및 클레임 추출
     public Claims extractClaims(String token) {
         try {
             return Jwts.parser()

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
@@ -14,7 +14,7 @@
         <result column="deleted_at" property="deletedAt" />
     </resultMap>
 
-    <select id="getPagination" resultMap="postResultMap">
+    <select id="getPagination" resultMap="postResultMap" >
         SELECT
             *
         FROM posts
@@ -24,11 +24,21 @@
             created_at DESC, id ASC
         LIMIT #{offset}, #{limit}
     </select>
+
     <select id="getTotal">
         SELECT
             COUNT(*)
         FROM posts
         WHERE
-            deleted_at IS NULl
+            deleted_at IS NULL
+    </select>
+
+    <select id="findByPk" resultMap="postResultMap" >
+        SELECT
+            *
+        FROM posts
+        WHERE
+            deleted_at IS NULL
+          AND id = #{id}
     </select>
 </mapper>

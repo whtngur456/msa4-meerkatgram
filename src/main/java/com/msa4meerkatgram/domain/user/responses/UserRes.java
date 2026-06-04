@@ -1,4 +1,4 @@
-package com.msa4meerkatgram.domain.user.response;
+package com.msa4meerkatgram.domain.user.responses;
 
 import lombok.Builder;
 

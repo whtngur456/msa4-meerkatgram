@@ -1,6 +1,6 @@
 package com.msa4meerkatgram.domain.auth.responses;
 
-import com.msa4meerkatgram.domain.user.response.UserRes;
+import com.msa4meerkatgram.domain.user.responses.UserRes;
 import lombok.Builder;
 
 @Builder
