@@ -11,4 +11,6 @@ public interface PostMapper {
     long getTotal();
     Post findByPk(long id);
     long countPostsByUserId(long userId);
+
+    void save(Post post);
 }

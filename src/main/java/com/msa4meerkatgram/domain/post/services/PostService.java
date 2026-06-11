@@ -2,6 +2,7 @@ package com.msa4meerkatgram.domain.post.services;
 
 import com.msa4meerkatgram.domain.post.entities.Post;
 import com.msa4meerkatgram.domain.post.mapper.PostMapper;
+import com.msa4meerkatgram.domain.post.requests.PostCreateReq;
 import com.msa4meerkatgram.domain.post.requests.PostIndexReq;
 import com.msa4meerkatgram.domain.post.responses.PostIndexRes;
 import com.msa4meerkatgram.global.errors.custom.DeletedRecordException;
@@ -41,5 +42,15 @@ public class PostService {
         }
 
         return post;
+    }
+    public void create(PostCreateReq postCreateReq) {
+        System.out.println("[PostService] DB 저장 프로세스 시작 -> " + postCreateReq.toString());
+        Post post = Post.builder()
+                .content(postCreateReq.getContent())
+                .image(postCreateReq.getImage())
+                .build();
+
+        postMapper.save(post);
+        System.out.println("[PostService] DB저장 완료! 생성된 post ID: " + post.getId());
     }
 }

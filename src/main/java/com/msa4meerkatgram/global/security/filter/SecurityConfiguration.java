@@ -83,7 +83,9 @@ public class SecurityConfiguration {
                 .addFilterBefore(tokenAuthenticationFilter, UsernamePasswordAuthenticationFilter.class) // 필터 등록
                 .authorizeHttpRequests(req ->
                         // 리퀘스트에 대한 권한 설정
-                        req.requestMatchers(HttpMethod.GET, SecurityUrlRegistry.AUTH_REQUIRED_GET_URLS).authenticated()
+                        req.requestMatchers(HttpMethod.POST, "/api/posts/**").permitAll()
+                                        .requestMatchers(HttpMethod.POST, "/api/files/**").permitAll()
+                                .requestMatchers(HttpMethod.GET, SecurityUrlRegistry.AUTH_REQUIRED_GET_URLS).authenticated()
                                 .requestMatchers(HttpMethod.POST, SecurityUrlRegistry.AUTH_REQUIRED_POST_URLS).authenticated()
                                 .requestMatchers(HttpMethod.PUT, SecurityUrlRegistry.AUTH_REQUIRED_PUT_URLS).authenticated()
                                 .requestMatchers(HttpMethod.PATCH, SecurityUrlRegistry.AUTH_REQUIRED_PATCH_URLS).authenticated()
