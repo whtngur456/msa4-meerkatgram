@@ -14,7 +14,7 @@ import org.springframework.web.servlet.HandlerExceptionResolver;
 public class SecurityExceptionHandler implements AuthenticationEntryPoint, AccessDeniedHandler {
     private final HandlerExceptionResolver handlerExceptionResolver;
 
-    public SecurityExceptionHandler(@Qualifier("handlerExceptionResolver")HandlerExceptionResolver handlerExceptionResolver) {
+    public SecurityExceptionHandler(@Qualifier("handlerExceptionResolver") HandlerExceptionResolver handlerExceptionResolver) {
         this.handlerExceptionResolver = handlerExceptionResolver;
     }
 
@@ -29,5 +29,4 @@ public class SecurityExceptionHandler implements AuthenticationEntryPoint, Acces
     public void handle(HttpServletRequest request, HttpServletResponse response, AccessDeniedException accessDeniedException) {
         handlerExceptionResolver.resolveException(request, response, null, accessDeniedException);
     }
-
 }

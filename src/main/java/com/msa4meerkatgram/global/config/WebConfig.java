@@ -17,7 +17,6 @@ public class WebConfig implements WebMvcConfigurer {
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         String resourceLocation = Paths.get(fileConfig.storagePath() + "/files").toUri().toString();
 
-        registry.addResourceHandler("/files/**").addResourceLocations(resourceLocation);  // 이 줄의 files는 잘려 나오기에 위에도 추가함.
-
+        registry.addResourceHandler("/files/**").addResourceLocations(resourceLocation);
     }
 }

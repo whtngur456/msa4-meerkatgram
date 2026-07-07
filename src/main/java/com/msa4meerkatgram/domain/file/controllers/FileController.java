@@ -19,29 +19,27 @@ public class FileController {
 
     @PostMapping("/files/profiles")
     public ResponseEntity<GlobalRes<FileRes>> storeProfile(
-            @ModelAttribute MultipartFile file
+        @ModelAttribute MultipartFile file
     ) {
        return ResponseEntity.status(200).body(
-               GlobalRes.<FileRes>builder()
-                       .code("00")
-                       .message("파일 저장 성공")
-                       .data(fileService.storeProfile(file))
-                       .build()
+           GlobalRes.<FileRes>builder()
+               .code("00")
+               .message("파일 저장 성공")
+               .data(fileService.storeProfile(file))
+               .build()
        );
     }
 
     @PostMapping("/files/posts")
     public ResponseEntity<GlobalRes<FileRes>> storePosts(
-            @ModelAttribute MultipartFile file
+        @ModelAttribute MultipartFile file
     ) {
         return ResponseEntity.status(200).body(
-                GlobalRes.<FileRes>builder()
-                        .code("00")
-                        .message("파일 저장 성공")
-                        .data(fileService.storePosts(file))
-                        .build()
+            GlobalRes.<FileRes>builder()
+                .code("00")
+                .message("파일 저장 성공")
+                .data(fileService.storePosts(file))
+                .build()
         );
     }
-
-
 }

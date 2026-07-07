@@ -23,21 +23,20 @@ public class LocalFileManager {
      * @param file 파일
      * @return 확장자(소문자)
      */
-
     public String extractExtension(MultipartFile file) {
         // 파일 존재 체크
         if(file == null || file.isEmpty()) {
-            throw new FileManagedException("파일 저장 실패: 파일 확장 획득 실패(파일 없음)");
+            throw new FileManagedException("파일 저장 실패: 파일 확장자 획득 실패(파일 없음)");
         }
 
-        //파일 확장자 검증
+        // 파일 확장자 검증
         String fileName = file.getOriginalFilename();
         if(fileName == null || !fileName.contains(".")) {
             throw new FileManagedException("파일 저장 실패: 파일 확장자 획득 실패(파일명 이상)");
         }
         String extractExtension = fileName.substring(fileName.lastIndexOf(".") + 1).toLowerCase();
 
-        // 허용하는 확장자인지 체크
+        // 허용하는 확장자 체크
         if(!fileConfig.allowExtensionList().contains("image/" + extractExtension)) {
             throw new FileManagedException("파일 저장 실패: 허용하지 않는 파일 확장자");
         }
@@ -77,12 +76,12 @@ public class LocalFileManager {
 
     public void saveFile(MultipartFile file, String logicalPath) {
         try {
-            // 실제 물리적인 절대 경로 합성(OS별 구분자 자동 보정)
+            // 실제 물리적인 절대 경로 합성(OS 구분자 자동 보정)
             Path physicalPath = Paths.get(fileConfig.storagePath(), logicalPath).normalize();
 
             // 디렉토리 확인
             if(!this.makeDir(physicalPath.getParent())) {
-                throw new FileManagedException(String.format("파일 저장 실패: 디렉토리 생성 실패 (%s)", physicalPath.getParent()));
+                throw new FileManagedException(String.format("파일 저장 실패: 디렉토리 생성 실패 (경로: %s)", physicalPath.getParent()));
             }
 
             // 파일 저장

@@ -21,8 +21,8 @@ public class FileService {
         localFileManager.saveFile(file, path);
 
         return FileRes.builder()
-                .fileUri(fileConfig.serverUri() + path)
-                .build();
+            .fileUri(fileConfig.serverUri() + path)
+            .build();
     }
 
     public FileRes storePosts(MultipartFile file) {
@@ -33,9 +33,7 @@ public class FileService {
         localFileManager.saveFile(file, path);
 
         return FileRes.builder()
-                .fileUri(fileConfig.serverUri() + path)
-                .build();
+            .fileUri(fileConfig.serverUri() + path)
+            .build();
     }
-//     주의사항!!! 구글에 로컬호스트 붙여넣기 할 땐 양 옆에 쌍따옴표 붙이지 않게 주의!!!!
-
 }

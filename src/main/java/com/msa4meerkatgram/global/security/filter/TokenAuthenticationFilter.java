@@ -26,7 +26,7 @@ public class TokenAuthenticationFilter extends OncePerRequestFilter {
     // 엑세스 토큰의 유효 여부를 확인하고, 인증 정보를 스프링 시큐리티에 설정하는 메소드
     @Override
     protected void doFilterInternal(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull FilterChain filterChain) throws ServletException, IOException {
-        // 헤더에서 엑세스 토큰을 획득
+        // 헤더에서 엑세스 토큰
         Optional<String> tokenOptional = jwtProvider.extractAccessToken(request);
 
         // 토큰이 존재할 때만 인증 로직 실행
@@ -37,7 +37,7 @@ public class TokenAuthenticationFilter extends OncePerRequestFilter {
             } catch (Exception e) {
                 // 예외를 핸들러 리졸버로 위임(@RestControllerAdvice가 처리하도록 됨)
                 handlerExceptionResolver.resolveException(request, response, null, e);
-                return;  // 예외 위임 응답 완료 후 필터 체인을 중단하기위해(다음 필터로 가지 않게) return
+                return; // 예외 위임 응답 완료 후 필터 체인을 중단하기위해 return
             }
         }
 
@@ -45,8 +45,3 @@ public class TokenAuthenticationFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 }
-
-
-
-
-
